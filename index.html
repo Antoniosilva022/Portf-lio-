@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Antônio Silva — Desenvolvedor de Software e Banco de Dados.">
+  <title>Antônio Silva | Desenvolvedor de Software</title>
+  <style>
+    :root{--bg:#080d18;--panel:#101a2b;--panel2:#142238;--text:#edf3ff;--muted:#a8b5ca;--line:#263650;--blue:#60a5fa;--cyan:#67e8f9;--green:#86efac}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#14284a 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#080d18dc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--cyan)}
+    .links{display:flex;gap:25px;color:var(--muted);font-size:14px}.links a:hover{color:var(--cyan)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 11px}
+    .hero{padding:105px 0 90px;display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}
+    .eyebrow{color:var(--cyan);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,70px);line-height:1.04;letter-spacing:-2.8px;margin:18px 0}
+    h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:18px;color:var(--muted);max-width:650px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:11px;font-weight:700;border:1px solid var(--line);transition:.2s}
+    .primary{background:linear-gradient(100deg,#2563eb,#0891b2);border:0;color:white}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+    .hero-card{background:linear-gradient(145deg,#172943,#0d1728);border:1px solid #345071;border-radius:24px;padding:26px;box-shadow:0 25px 80px #0006}
+    .code-top{display:flex;gap:7px;margin-bottom:25px}.dot{width:9px;height:9px;border-radius:50%;background:#54708f}.code{font:13px/2 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c5d5eb}.code .key{color:#67e8f9}.code .val{color:#86efac}
+    section{padding:75px 0}.section-head{margin-bottom:30px}.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1px;margin:8px 0}.sub{color:var(--muted);max-width:720px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:linear-gradient(145deg,var(--panel),#0c1422);border:1px solid var(--line);border-radius:18px;padding:25px}
+    .card h3{margin:0 0 12px;font-size:20px}.card p{color:var(--muted);margin:0}
+    .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.tag{font-size:13px;color:#cde8ff;background:#172d49;border:1px solid #294766;padding:6px 11px;border-radius:999px}
+    .project{overflow:hidden;background:linear-gradient(140deg,#14243b,#0e1728);border:1px solid #345071;border-radius:22px}
+    .project-banner{padding:27px;background:linear-gradient(120deg,#102e50,#0b6675);position:relative;overflow:hidden}
+    .project-banner:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff26;border-radius:50%;right:-35px;top:-130px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
+    .dash{position:relative;z-index:1;background:#0b1422eF;border:1px solid #52708c;border-radius:13px;padding:15px;max-width:520px;margin:8px auto 0;box-shadow:0 18px 45px #0005}
+    .dash-head{display:flex;justify-content:space-between;color:#dbeafe;font-size:12px;margin-bottom:12px}.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .metric{background:#17263a;border:1px solid #2d425c;border-radius:8px;padding:10px}.metric small{display:block;color:#91a8c3;font-size:10px}.metric b{font-size:17px;color:#eaf5ff}
+    .bars{height:52px;display:flex;align-items:end;gap:6px;margin-top:12px}.bars i{display:block;flex:1;background:linear-gradient(#67e8f9,#2563eb);border-radius:4px 4px 0 0}
+    .project-content{padding:28px}.project-content p{color:var(--muted)}.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}.feature{background:#111f32;border:1px solid #263a54;border-radius:10px;padding:11px 13px;font-size:14px;color:#dce9fa}
+    .feature:before{content:"✓";color:var(--green);font-weight:900;margin-right:9px}
+    .stack{display:flex;flex-wrap:wrap;gap:8px}.stack span{font-size:12px;padding:5px 9px;background:#1b2c43;border-radius:7px;color:#c5d8f0}
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.skill{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:15px}.skill strong{display:block;margin-bottom:7px}.skill span{font-size:14px;color:var(--muted)}
+    .timeline{border-left:1px solid #36506d;padding-left:24px;margin-left:8px}.timeline-item{position:relative;margin:0 0 25px}.timeline-item:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);left:-30px;top:8px;box-shadow:0 0 0 5px #15314a}.timeline-item p{color:var(--muted);margin:6px 0}
+    .contact{display:flex;justify-content:space-between;align-items:center;gap:25px;background:linear-gradient(110deg,#142b49,#10394b);border:1px solid #315676;border-radius:20px;padding:30px}
+    .contact p{color:#c0d2e7;margin-bottom:0}.contact-links{display:flex;gap:10px;flex-wrap:wrap}
+    footer{border-top:1px solid #ffffff12;padding:25px 0;color:#8292aa;font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:75px 0 55px;gap:30px}.about-grid,.skills{grid-template-columns:1fr}.links{display:none;position:absolute;top:72px;left:0;right:0;background:#0b1322;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.contact{align-items:flex-start;flex-direction:column}.features{grid-template-columns:1fr 1fr}}
+    @media(max-width:420px){.wrap{width:min(100% - 28px,1120px)}.features{grid-template-columns:1fr}h1{letter-spacing:-1.7px}}
+  </style>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="brand" href="#inicio">ANTÔNIO<span>.</span></a>
+  <button class="menu" id="menu" aria-label="Abrir menu">☰</button>
+  <div class="links" id="links"><a href="#sobre">Sobre</a><a href="#projeto">Projeto</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></div>
+</nav></header>
+<main>
+  <div class="wrap hero" id="inicio">
+    <div>
+      <div class="eyebrow">Portfólio • Tecnologia</div>
+      <h1>Olá, sou<br><span>Antônio Silva.</span></h1>
+      <p class="lead">Desenvolvedor de Software com foco em aplicações web, backend e banco de dados. Transformo necessidades reais em soluções digitais funcionais.</p>
+      <div class="actions"><a class="btn primary" href="#projeto">Conheça meu projeto <span>↗</span></a><a class="btn" href="#contato">Entrar em contato</a></div>
+    </div>
+    <div class="hero-card">
+      <div class="code-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="code">
+        <span class="key">const</span> desenvolvedor = {<br>
+        &nbsp;&nbsp;nome: <span class="val">"Antônio Silva"</span>,<br>
+        &nbsp;&nbsp;formacao: <span class="val">"Análise e Desenvolvimento de Sistemas"</span>,<br>
+        &nbsp;&nbsp;foco: [<span class="val">"Backend"</span>, <span class="val">"Banco de Dados"</span>],<br>
+        &nbsp;&nbsp;tecnologias: [<span class="val">"Node.js"</span>, <span class="val">"PostgreSQL"</span>]<br>
+        };<br><br>
+        <span class="key">console</span>.log(<span class="val">"Construindo soluções."</span>);
+      </div>
+    </div>
+  </div>
+  <section id="sobre"><div class="wrap">
+    <div class="section-head"><div class="kicker">Um pouco sobre mim</div><h2>Sobre mim</h2><p class="sub">Sou formado em Análise e Desenvolvimento de Sistemas e venho desenvolvendo projetos práticos para aprofundar meus conhecimentos em programação e estruturação de dados.</p></div>
+    <div class="about-grid">
+      <article class="card"><h3>Minha trajetória</h3><p>Tenho interesse em desenvolvimento de software, backend e banco de dados. Gosto de entender problemas do dia a dia e construir sistemas que ajudem a organizar processos e informações.</p></article>
+      <article class="card"><h3>O que busco</h3><p>Minha primeira oportunidade profissional em tecnologia, em que eu possa contribuir com dedicação, aprender com a equipe e evoluir como desenvolvedor.</p></article>
+    </div>
+  </div></section>
+  <section id="projeto"><div class="wrap">
+    <div class="section-head"><div class="kicker">Projeto em destaque</div><h2>Sistema de Gestão Empresarial</h2><p class="sub">Uma aplicação web própria para apoiar a gestão de uma empresa de bijuterias, integrando cadastros, estoque, vendas e informações administrativas.</p></div>
+    <article class="project">
+      <div class="project-banner">
+        <div class="dash">
+          <div class="dash-head"><b>PAINEL DE GESTÃO</b><span>Visão geral</span></div>
+          <div class="dash-grid"><div class="metric"><small>Produtos</small><b>Cadastro</b></div><div class="metric"><small>Estoque</small><b>Controle</b></div><div class="metric"><small>Vendas</small><b>Registro</b></div></div>
+          <div class="bars"><i style="height:35%"></i><i style="height:58%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:65%"></i><i style="height:94%"></i><i style="height:72%"></i><i style="height:100%"></i></div>
+        </div>
+      </div>
+      <div class="project-content">
+        <h3>Gestão de uma empresa de bijuterias</h3>
+        <p>Desenvolvi um sistema para centralizar operações importantes de uma pequena empresa. O projeto aplica conceitos de desenvolvimento web, criação de APIs e modelagem/gerenciamento de banco de dados relacional.</p>
+        <div class="features">
+          <div class="feature">Cadastro e gerenciamento de produtos</div><div class="feature">Controle de estoque</div>
+          <div class="feature">Cadastro de clientes e funcionários</div><div class="feature">Registro de vendas</div>
+          <div class="feature">Controle financeiro e contas</div><div class="feature">Categorias e movimentações</div>
+          <div class="feature">Auditoria de eventos</div><div class="feature">Banco de dados relacional</div>
+        </div>
+        <h3>Tecnologias utilizadas</h3>
+        <div class="stack"><span>JavaScript</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span><span>HTML</span><span>CSS</span><span>Docker</span><span>Docker Compose</span><span>Linux / Ubuntu</span><span>Git</span></div>
+        <p><strong>O que pratiquei:</strong> integração frontend/backend, desenvolvimento de rotas de API, persistência de dados, organização de tabelas e execução de serviços em contêineres.</p>
+        <p><em>O sistema foi desenvolvido como projeto prático independente. Os números e gráficos ilustrativos desta página não representam dados reais da aplicação.</em></p>
+      </div>
+    </article>
+  </div></section>
+  <section id="habilidades"><div class="wrap">
+    <div class="section-head"><div class="kicker">Tecnologias e conhecimentos</div><h2>Habilidades técnicas</h2></div>
+    <div class="skills">
+      <div class="skill"><strong>Backend</strong><span>JavaScript, Node.js, Express.js e APIs REST.</span></div>
+      <div class="skill"><strong>Banco de dados</strong><span>PostgreSQL, SQL, modelagem e manipulação de dados.</span></div>
+      <div class="skill"><strong>Frontend</strong><span>HTML, CSS e JavaScript.</span></div>
+      <div class="skill"><strong>Infraestrutura</strong><span>Docker, Docker Compose e ambiente Linux/Ubuntu.</span></div>
+      <div class="skill"><strong>Versionamento</strong><span>Git e GitHub.</span></div>
+      <div class="skill"><strong>Suporte técnico</strong><span>Atendimento, sistemas, programas e redes de internet.</span></div>
+    </div>
+  </div></section>
+  <section id="experiencia"><div class="wrap">
+    <div class="section-head"><div class="kicker">Formação e experiência</div><h2>Minha trajetória</h2></div>
+    <div class="timeline">
+      <div class="timeline-item"><strong>Formação — Análise e Desenvolvimento de Sistemas</strong><p>Formação superior na área de tecnologia da informação.</p></div>
+      <div class="timeline-item"><strong>Estágio — Colégio Marista</strong><p>Suporte técnico a funcionários e alunos, apoio à manutenção de redes de internet e suporte a sistemas e programas utilizados pela instituição.</p></div>
+      <div class="timeline-item"><strong>Projeto independente — Sistema de Gestão Empresarial</strong><p>Desenvolvimento de aplicação web para gestão de produtos, estoque, vendas e informações administrativas.</p></div>
+    </div>
+  </div></section>
+  <section id="contato"><div class="wrap">
+    <div class="contact"><div><div class="kicker">Vamos conversar?</div><h2>Entre em contato</h2><p>Estou aberto a oportunidades júnior, projetos e conexões na área de tecnologia.</p></div>
+      <div class="contact-links">
+        <!-- Contatos informados pelo proprietário do portfólio. -->
+        <a class="btn primary" href="mailto:antoniorafa022@gmail.com">✉ E-mail</a>
+        <a class="btn" href="https://github.com/Antoniosilva022" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/antonio-silva-gomes-239b21239/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> Antônio Silva. Todos os direitos reservados.</span><span>Desenvolvido com HTML, CSS e JavaScript.</span></div></footer>
+<script>
+  const menu=document.getElementById('menu'),links=document.getElementById('links');
+  menu.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
